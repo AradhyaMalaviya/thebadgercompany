@@ -89,6 +89,7 @@ export default function App() {
         document.head.appendChild(script);
       }
       script.addEventListener("load", initGSAP);
+      script.addEventListener("error", () => console.warn("Failed to load GSAP animations."));
     } else {
       initGSAP();
     }
@@ -124,7 +125,7 @@ export default function App() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -379,18 +380,18 @@ export default function App() {
           <div>
             <h4 className="text-white font-medium mb-4 uppercase tracking-wider text-sm">Customer Care</h4>
             <ul className="space-y-2 text-stone-500 text-sm">
-              <li><a href="#!" className="hover:text-amber-500 transition-colors">Shipping & Returns</a></li>
-              <li><a href="#!" className="hover:text-amber-500 transition-colors">Shoe Care Guide</a></li>
-              <li><a href="#!" className="hover:text-amber-500 transition-colors">Size Guide</a></li>
-              <li><a href="#!" className="hover:text-amber-500 transition-colors">Contact Us</a></li>
+              <li><a href="#" onClick={(e) => e.preventDefault()} className="hover:text-amber-500 transition-colors">Shipping & Returns</a></li>
+              <li><a href="#" onClick={(e) => e.preventDefault()} className="hover:text-amber-500 transition-colors">Shoe Care Guide</a></li>
+              <li><a href="#" onClick={(e) => e.preventDefault()} className="hover:text-amber-500 transition-colors">Size Guide</a></li>
+              <li><a href="#" onClick={(e) => e.preventDefault()} className="hover:text-amber-500 transition-colors">Contact Us</a></li>
             </ul>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-6 border-t border-stone-900 pt-8 flex flex-col md:flex-row items-center justify-between text-stone-600 text-xs">
           <p>© 2026 thebadger.co.in. All rights reserved.</p>
           <div className="flex gap-4 mt-4 md:mt-0">
-            <a href="#!" className="hover:text-stone-300">Privacy Policy</a>
-            <a href="#!" className="hover:text-stone-300">Terms of Service</a>
+            <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-stone-300">Privacy Policy</a>
+            <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-stone-300">Terms of Service</a>
           </div>
         </div>
       </footer>
